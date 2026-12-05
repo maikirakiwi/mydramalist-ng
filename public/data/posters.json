@@ -1091,6 +1091,27 @@
       0
     ]
   },
+  "https://i.mydramalist.com/ONN6Od_4f.jpg": {
+    "version": "eng-jpn-faces-v2",
+    "sha256": "2fb276c9937ac16d8501ff8417d10e8e90b60444f6a82f6d3880ce1c78d43d94",
+    "width": 900,
+    "height": 1291,
+    "rotation": 0,
+    "status": "confident",
+    "method": "ocr",
+    "scores": [
+      73.35,
+      0.79,
+      10.4,
+      2.29
+    ],
+    "faceScores": [
+      83.2,
+      0,
+      13.6,
+      4.05
+    ]
+  },
   "https://i.mydramalist.com/oQYopO_4f.jpg": {
     "version": "eng-jpn-faces-v2",
     "sha256": "9d1d58c4d792cd204ce3eb083148ce859a9d61141e7a0de4a2e3a4725d78c531",
