@@ -1,9 +1,9 @@
 export const STATUSES = ['All shows', 'Watching', 'Completed', 'On Hold', 'Dropped', 'Plan to Watch', 'Undecided', 'Not Interested'];
 export const SORTS = {
   position: 'List order', title: 'Title', country: 'Country', year: 'Year', type: 'Type',
-  score: 'My Score', mdlscore: 'MDL Score', added: 'Date Added', updated: 'Last Updated',
-  rewatched: 'Times Rewatched', premiere: 'Premiere Date', started: 'Started Date',
-  finished: 'Finished Date', runtime: 'Runtime', episodes: 'Episodes', watched: 'Progress',
+  score: 'My score', mdlscore: 'MDL score', added: 'Date added', updated: 'Last updated',
+  rewatched: 'Times rewatched', premiere: 'Premiere date', started: 'Started date',
+  finished: 'Finished date', runtime: 'Runtime', episodes: 'Episodes', watched: 'Progress',
   priority: 'Priority', rank: 'Rank',
 };
 export function filterOptions(items, key) {

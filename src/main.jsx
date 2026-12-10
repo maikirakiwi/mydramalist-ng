@@ -4,7 +4,7 @@ import { STATUSES, SORTS, filterOptions, selectItems } from './list.mjs';
 import posterAnalysis from '../public/data/posters.json';
 import './styles.css';
 
-function Icon({ name, size = 20 }) {
+function Icon({ name }) {
   const paths = {
     bookmark: <path d="M6 3h12v18l-6-4-6 4z" />,
     arrow: <path d="M7 17 17 7M7 7h10v10" />,
@@ -13,12 +13,10 @@ function Icon({ name, size = 20 }) {
     list: <path d="M9 5h12M9 12h12M9 19h12M3 5h1M3 12h1M3 19h1" />,
     filter: <><path d="M3 7h18M3 17h18" /><circle cx="8" cy="7" r="2" fill="currentColor" /><circle cx="16" cy="17" r="2" fill="currentColor" /></>,
     sort: <path d="M8 4v16m-4-4 4 4 4-4M16 20V4m-4 4 4-4 4 4" />,
-    check: <path d="m5 12 4 4L19 6" />,
-    play: <path d="m9 5 11 7-11 7z" />,
     star: <path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9z" />,
     close: <path d="m6 6 12 12M6 18 18 6" />,
   };
-  return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[name]}</svg>;
+  return <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[name]}</svg>;
 }
 
 function DramaCard({ item, layout }) {
@@ -36,8 +34,7 @@ function DramaCard({ item, layout }) {
             event.currentTarget.src = item.poster;
           }
         }} />
-        <span className={`status-label ${statusClass}`}><span />{item.status}</span>
-        <span className="poster-arrow"><Icon name="arrow" size={18} /></span>
+        <span className="poster-arrow"><Icon name="arrow" /></span>
       </a>
       <div className="card-info">
         <a className="title-link" href={item.url} target="_blank" rel="noreferrer">
@@ -45,15 +42,19 @@ function DramaCard({ item, layout }) {
           <p className="english-title">{item.title}</p>
         </a>
         <div className="card-meta"><span>{item.country}</span><span>·</span><span>{item.year}</span><span>·</span><span>{item.type}</span><span>·</span><span>{item.runtime} min</span></div>
-        <div className="card-context"><span className={`inline-status ${statusClass}`}><span />{item.status}</span><p className="card-genres">{item.genres.join(' · ')}</p></div>
+        <p className="card-genres">{item.genres.join(' · ')}</p>
       </div>
       {layout === 'list' ? <div className="card-date"><span className="field-label">Premiere</span>{item.premiere ? <time dateTime={item.premiere}>{item.premiere}</time> : <span>—</span>}</div> : null}
-      <div className={`card-progress ${item.status === 'Watching' ? 'watch-progress' : ''}`}>
-        <span className="field-label">Episodes</span>
-        <span className="episode-count"><Icon name={item.status === 'Completed' ? 'check' : 'play'} size={14} />{item.watched}<span className="muted"> / {item.episodes || '?'}</span></span>
+      <div className="card-progress">
+        <div className="episode-caption">
+          <span className={`inline-status ${statusClass}`}>{item.status}</span>
+          <span className="episode-count" title="Episodes watched">
+            <span className="sr-only">Episodes watched: </span>{item.watched}/{item.episodes || '?'}
+          </span>
+        </div>
         {item.status === 'Watching' ? <div className="progress-track" role="progressbar" aria-label={`${item.title} episodes watched`} aria-valuenow={item.watched} aria-valuemin={0} aria-valuemax={item.episodes}><span style={{ width: `${percentage}%` }} /></div> : null}
       </div>
-      <div className="card-rating"><span className="field-label">My score</span><span className="rating"><Icon name="star" size={14} />{item.score ? item.score.toFixed(1) : '—'}</span></div>
+      <div className="card-rating"><span className="field-label">My score</span><span className="rating"><Icon name="star" />{item.score ? item.score.toFixed(1) : '—'}</span></div>
     </article>
   );
 }
@@ -133,14 +134,14 @@ function App() {
 
   return <>
     <header className="site-header">
-      <a className="brand" href={location.pathname}><Icon name="bookmark" size={19} />drama list<span className="brand-dot">.</span></a>
-      <a className="source-link" href="https://mydramalist.com/dramalist/notmaimai" target="_blank" rel="noreferrer">MyDramaList<Icon name="arrow" size={15} /></a>
+      <a className="brand" href={location.pathname}><Icon name="bookmark" />drama list</a>
+      <a className="source-link" href="https://mydramalist.com/dramalist/notmaimai" target="_blank" rel="noreferrer">MyDramaList<Icon name="arrow" /></a>
     </header>
     <main>
       <section className="profile">
         <div className="profile-top">
           <a className="avatar" href="https://github.com/maikirakiwi" target="_blank" rel="noreferrer" aria-label="maikirakiwi on GitHub"><img src="https://github.com/maikirakiwi.png?size=128" alt="maikirakiwi’s GitHub avatar" width="56" height="56" /></a>
-          <div className="profile-heading"><h1>Maimai’s shows<span>.</span></h1><a href="https://mydramalist.com/profile/notmaimai" target="_blank" rel="noreferrer">@notmaimai<Icon name="arrow" size={12} /></a></div>
+          <div className="profile-heading"><h1>Maimai’s shows</h1><a href="https://mydramalist.com/profile/notmaimai" target="_blank" rel="noreferrer">@notmaimai<Icon name="arrow" /></a></div>
         </div>
         <dl className="stats" aria-label="Viewing statistics">
           <div><dt>Shows</dt><dd>{data ? items.length : '—'}</dd></div>
@@ -152,20 +153,20 @@ function App() {
       <section className="collection" aria-label="Show list">
         <div className="collection-heading">
           <nav className="status-tabs" aria-label="Watch status">{statuses.map((status, index) => <button key={status} aria-pressed={(filters.status || 'All shows') === status} className={(filters.status || 'All shows') === status ? 'active' : ''} onClick={() => setFilter('status', index ? status : '')}>{status}<span>{index ? count(status) : items.length}</span></button>)}</nav>
-          <span className="sync-state"><span />{data ? `Synced ${new Date(data.fetchedAt).toLocaleDateString('en', { month: 'short', day: 'numeric', year: 'numeric' })}` : 'Loading…'}</span>
+          <span className="sync-state">{data ? `Synced ${new Date(data.fetchedAt).toLocaleDateString('en', { month: 'short', day: 'numeric', year: 'numeric' })}` : 'Loading…'}</span>
         </div>
         <div className="toolbar">
-          <label className="search-box"><Icon name="search" size={18} /><input aria-label="Search by native or English title" placeholder="Search shows…" value={filters.q} onChange={event => setFilter('q', event.target.value)} />{filters.q ? <button aria-label="Clear search" onClick={() => setFilter('q', '')}><Icon name="close" size={16} /></button> : <kbd>/</kbd>}</label>
-          <button className={`filter-button ${showFilters ? 'selected' : ''}`} aria-expanded={showFilters} aria-controls="advanced-filters" onClick={() => setShowFilters(!showFilters)}><Icon name="filter" size={17} />Filters{activeFilters ? <span>{activeFilters}</span> : null}</button>
-          <div className="sort-control"><span>Sort by</span><select aria-label="Sort by" value={sort} onChange={event => setSort(event.target.value)}>{Object.entries(SORTS).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select><button aria-label={`Sort ${direction === 'asc' ? 'descending' : 'ascending'}`} title={`Currently ${direction === 'asc' ? 'ascending' : 'descending'}`} onClick={() => setDirection(direction === 'asc' ? 'desc' : 'asc')}><Icon name="sort" size={17} /></button></div>
-          <div className="view-toggle" aria-label="Display mode">{['list', 'grid'].map(mode => <button key={mode} aria-label={`${mode === 'grid' ? 'Grid' : 'List'} view`} aria-pressed={layout === mode} onClick={() => setLayout(mode)} className={layout === mode ? 'active' : ''}><Icon name={mode} size={18} /></button>)}</div>
+          <label className="search-box"><Icon name="search" /><input aria-label="Search by native or English title" placeholder="Search shows" value={filters.q} onChange={event => setFilter('q', event.target.value)} />{filters.q ? <button aria-label="Clear search" onClick={() => setFilter('q', '')}><Icon name="close" /></button> : <kbd>/</kbd>}</label>
+          <button className={`filter-button ${showFilters ? 'selected' : ''}`} aria-expanded={showFilters} aria-controls="advanced-filters" onClick={() => setShowFilters(!showFilters)}><Icon name="filter" />Filters{activeFilters ? <span>{activeFilters}</span> : null}</button>
+          <div className="sort-control"><span>Sort by</span><select aria-label="Sort by" value={sort} onChange={event => setSort(event.target.value)}>{Object.entries(SORTS).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select><button aria-label={`Sort ${direction === 'asc' ? 'descending' : 'ascending'}`} title={`Currently ${direction === 'asc' ? 'ascending' : 'descending'}`} onClick={() => setDirection(direction === 'asc' ? 'desc' : 'asc')}><Icon name="sort" /></button></div>
+          <div className="view-toggle" aria-label="Display mode">{['list', 'grid'].map(mode => <button key={mode} aria-label={`${mode === 'grid' ? 'Grid' : 'List'} view`} aria-pressed={layout === mode} onClick={() => setLayout(mode)} className={layout === mode ? 'active' : ''}><Icon name={mode} /></button>)}</div>
         </div>
         {showFilters ? <Filters items={items} filters={filters} setFilter={setFilter} reset={reset} /> : null}
         <div className="results-line"><p>{data ? <><strong>{visible.length}</strong> {visible.length === 1 ? 'show' : 'shows'}{visible.length !== items.length ? ` of ${items.length}` : ''}</> : 'Loading shows…'}</p>{filters.q || filters.status || activeFilters ? <button className="text-button" onClick={reset}>Clear filters</button> : null}</div>
         {missingSort ? <p className="data-note">MyDramaList does not expose {SORTS[sort].toLowerCase()} in this public list. Shows keep their source order.</p> : null}
-        {error ? <div className="empty-state"><h2>Unable to load shows</h2><p>{error}</p><button onClick={() => location.reload()}>Try again</button></div> : data && !visible.length ? <div className="empty-state"><Icon name="search" size={28} /><h2>No matching shows</h2><p>Change your search or filters.</p><button onClick={reset}>Clear filters</button></div> : <div className={`drama-grid ${layout === 'list' ? 'list-layout' : ''}`}>{visible.map(item => <DramaCard key={item.id} item={item} layout={layout} />)}</div>}
+        {error ? <div className="empty-state"><h2>Unable to load shows</h2><p>{error}</p><button onClick={() => location.reload()}>Try again</button></div> : data && !visible.length ? <div className="empty-state"><Icon name="search" /><h2>No matching shows</h2><p>Change your search or filters</p><button onClick={reset}>Clear filters</button></div> : <div className={`drama-grid ${layout === 'list' ? 'list-layout' : ''}`}>{visible.map(item => <DramaCard key={item.id} item={item} layout={layout} />)}</div>}
       </section>
-      <footer><span>{data ? `${items.length} shows` : 'Show list'}</span><a href="https://mydramalist.com/dramalist/notmaimai" target="_blank" rel="noreferrer">Data & posters from MyDramaList<Icon name="arrow" size={13} /></a></footer>
+      <footer><span>{data ? `${items.length} shows` : 'Show list'}</span><a href="https://mydramalist.com/dramalist/notmaimai" target="_blank" rel="noreferrer">Data & posters from MyDramaList<Icon name="arrow" /></a></footer>
     </main>
   </>;
 }
